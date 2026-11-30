@@ -37,8 +37,8 @@ github.com/soulteary/cli-kit v1.9.4 h1:OC8fve9xyBeA+qytoA2m5lf6Q9mIEF+FrG50rDWJx
 github.com/soulteary/cli-kit v1.9.4/go.mod h1:rvqFUEYl1Qujy+YQTrbkx8+4gi667FTYHSnemN7s3rA=
 github.com/soulteary/funny-china-weather v0.4.0 h1:/k88YaXLXLs37qA1ifiQSFZuzXpEhobEABzYIykMtH8=
 github.com/soulteary/funny-china-weather v0.4.0/go.mod h1:qq15zks/FMHe0wGCNrxGn4imtkIF90S0Jqd2IW5BgFs=
-github.com/soulteary/i18n-kit/v4 v4.0.7 h1:oJCuYiYLSAmnUf+kfigA6ZCH6tyRYggQApJB91geEPE=
-github.com/soulteary/i18n-kit/v4 v4.0.7/go.mod h1:TRVdbLdgDgNNipXo4wpigBw8g95OMaAqLDOwXFGqlHU=
+github.com/soulteary/i18n-kit/v4 v4.0.8 h1:UGFsGSdky7E7JTydUuhQ2cCMVA7Eg7sYF5NDFa66XD0=
+github.com/soulteary/i18n-kit/v4 v4.0.8/go.mod h1:nBGfa6C+BYzoZohN5+i1SbHkhBrzx+aMPbZwXpIDNUE=
 github.com/soulteary/memfs-kit v1.1.2 h1:O7tlqeS7jEWvMYAN7R/wDJ88rbNBoTM1P/pCSRINh7w=
 github.com/soulteary/memfs-kit v1.1.2/go.mod h1:rQlCBa7vAZDbmpxx16iwrtbwwkC90hXudJadIgjIvp8=
 github.com/soulteary/version-kit/v4 v4.0.6 h1:LMvQXWUMLdegZSNmee1Lf9e2cmjLh9JExTvWdgB+t1M=
