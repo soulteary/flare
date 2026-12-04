@@ -48,8 +48,8 @@ func TestHelperResolvesOnlyStoredNavigation(t *testing.T) {
 		{"unknown destination", url.Values{"go": {data.Base64EncodeUrl("https://unknown.example/")}}, 404, ""},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			res, err := app.Test(httptest.NewRequest(http.MethodGet, define.MiscPages.RedirHelper.Path+"?"+tc.query.Encode(), nil))
-			require.NoError(t, err)
+			res, requestErr := app.Test(httptest.NewRequest(http.MethodGet, define.MiscPages.RedirHelper.Path+"?"+tc.query.Encode(), nil))
+			require.NoError(t, requestErr)
 			require.NoError(t, res.Body.Close())
 			require.Equal(t, tc.status, res.StatusCode)
 			require.Equal(t, tc.target, res.Header.Get("Location"))
