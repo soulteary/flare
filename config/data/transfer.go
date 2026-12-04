@@ -120,22 +120,10 @@ func CommitBookmarkImportChecked(name, version string, next model.Bookmarks, che
 	if err = privateContentError(target); err != nil {
 		return err
 	}
-	if err = os.MkdirAll(bookmarkBackupDir, 0700); err != nil {
-		return fmt.Errorf("创建备份目录: %w", err)
-	}
-	// Reject symlinked backup directories; downloads only use server-generated names.
-	info, err := os.Lstat(bookmarkBackupDir)
-	if err != nil {
+	if err := saveBookmarkImportBackup(prefix, raw); err != nil {
 		return err
 	}
-	if !info.IsDir() {
-		return fmt.Errorf("备份目录无效")
-	}
-	backup := filepath.Join(bookmarkBackupDir, prefix+time.Now().UTC().Format("20060102T150405.000000000")+"-"+GenerateRandomString(12)+".yml")
-	if err = atomicBookmarkWrite(backup, raw, 0600); err != nil {
-		return fmt.Errorf("保存导入前备份: %w", err)
-	}
-	info, err = os.Stat(path)
+	info, err := os.Stat(path)
 	if err != nil {
 		return err
 	}
@@ -151,6 +139,25 @@ func CommitBookmarkImportChecked(name, version string, next model.Bookmarks, che
 		return err
 	}
 	invalidateFileCache(name)
+	return nil
+}
+
+func saveBookmarkImportBackup(prefix string, raw []byte) error {
+	if err := os.MkdirAll(bookmarkBackupDir, 0700); err != nil {
+		return fmt.Errorf("创建备份目录: %w", err)
+	}
+	// Reject symlinked backup directories; downloads only use server-generated names.
+	info, err := os.Lstat(bookmarkBackupDir)
+	if err != nil {
+		return err
+	}
+	if !info.IsDir() {
+		return fmt.Errorf("备份目录无效")
+	}
+	backup := filepath.Join(bookmarkBackupDir, prefix+time.Now().UTC().Format("20060102T150405.000000000")+"-"+GenerateRandomString(12)+".yml")
+	if err := atomicBookmarkWrite(backup, raw, 0600); err != nil {
+		return fmt.Errorf("保存导入前备份: %w", err)
+	}
 	return nil
 }
 
