@@ -18,8 +18,8 @@
 | . | pass | 1 | 0 | 0.00% |
 | build | no\_tests | 0 | 0 | 0.00% |
 | build/builder | pass | 12 | 0 | 88.45% |
-| cmd | pass | 82 | 0 | 93.08% |
-| config/data | pass | 154 | 0 | 93.81% |
+| cmd | pass | 82 | 0 | 93.09% |
+| config/data | pass | 154 | 0 | 93.82% |
 | config/define | pass | 121 | 0 | 94.54% |
 | config/model | pass | 70 | 0 | 97.78% |
 | internal/auth | pass | 75 | 0 | 90.15% |

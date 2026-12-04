@@ -7,8 +7,8 @@
     "skipped": 2
   },
   "coverage": {
-    "covered_statements": 10419,
-    "total_statements": 11776,
+    "covered_statements": 10425,
+    "total_statements": 11782,
     "percentage": 88.48,
     "threshold": 0
   },
@@ -39,14 +39,14 @@
       "status": "pass",
       "tests": 82,
       "failed": 0,
-      "coverage": 93.08
+      "coverage": 93.09
     },
     {
       "name": "config/data",
       "status": "pass",
       "tests": 154,
       "failed": 0,
-      "coverage": 93.81
+      "coverage": 93.82
     },
     {
       "name": "config/define",
