@@ -120,7 +120,7 @@ func CommitBookmarkImportChecked(name, version string, next model.Bookmarks, che
 	if err = privateContentError(target); err != nil {
 		return err
 	}
-	if err := saveBookmarkImportBackup(prefix, raw); err != nil {
+	if err = saveBookmarkImportBackup(prefix, raw); err != nil {
 		return err
 	}
 	info, err := os.Stat(path)
