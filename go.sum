@@ -41,8 +41,8 @@ github.com/soulteary/i18n-kit/v4 v4.0.7 h1:oJCuYiYLSAmnUf+kfigA6ZCH6tyRYggQApJB9
 github.com/soulteary/i18n-kit/v4 v4.0.7/go.mod h1:TRVdbLdgDgNNipXo4wpigBw8g95OMaAqLDOwXFGqlHU=
 github.com/soulteary/memfs-kit v1.1.2 h1:O7tlqeS7jEWvMYAN7R/wDJ88rbNBoTM1P/pCSRINh7w=
 github.com/soulteary/memfs-kit v1.1.2/go.mod h1:rQlCBa7vAZDbmpxx16iwrtbwwkC90hXudJadIgjIvp8=
-github.com/soulteary/version-kit/v4 v4.0.6 h1:LMvQXWUMLdegZSNmee1Lf9e2cmjLh9JExTvWdgB+t1M=
-github.com/soulteary/version-kit/v4 v4.0.6/go.mod h1:OywxhnRUhbW0ML25wo0jV49TDnbHpvA6xsDT7u1pWbo=
+github.com/soulteary/version-kit/v4 v4.0.7 h1:Fi6n0Qc5brnMsgzugusIdZbfP8+AXlcWj5NOrEvTlBs=
+github.com/soulteary/version-kit/v4 v4.0.7/go.mod h1:6n8q+Hh8GV0CiKj7YaBO6fQPwetstAicViBuJv0cpzU=
 github.com/spf13/pflag v1.1.0 h1:6W6MbVUrnMb8PEhjkqwsVLY7ryuzRfFHF4mQd7L94ag=
 github.com/spf13/pflag v1.1.0/go.mod h1:McXfInJRrz4CZXVZOBLb0bTZqETkiAhM9Iw0y3An2Bg=
 github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=
