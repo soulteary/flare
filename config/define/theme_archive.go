@@ -96,32 +96,9 @@ type themeArchiveFile struct {
 // the top of the one directory that holds one; the other files are looked
 // for beside it.
 func themeArchiveFiles(reader *zip.Reader) ([]themeArchiveFile, []string, error) {
-	// Where the theme is: a theme file at the top decides, and otherwise the
-	// directories that hold one.
-	top, nested := false, map[string]bool{}
-	for _, entry := range reader.File {
-		if entry.Name == model.ThemeManifestName {
-			top = true
-		}
-		// The one directory of a theme has a name of its own: not the top
-		// of the archive written as a directory, and not a way out of it.
-		directory, rest, inside := strings.Cut(entry.Name, "/")
-		named := directory != "" && directory != "." && directory != ".."
-		if kind, _ := model.ThemeArchiveEntry(directory); inside && named && rest == model.ThemeManifestName && kind != model.ThemeArchiveIgnored {
-			nested[directory] = true
-		}
-	}
-	prefix := ""
-	switch {
-	case top:
-	case len(nested) == 0:
-		return nil, nil, ErrThemeArchiveEmpty
-	case len(nested) > 1:
-		return nil, nil, ErrThemeArchiveSeveral
-	default:
-		for directory := range nested {
-			prefix = directory + "/"
-		}
+	prefix, err := themeArchivePrefix(reader)
+	if err != nil {
+		return nil, nil, err
 	}
 	var files []themeArchiveFile
 	var others []string
@@ -131,17 +108,7 @@ func themeArchiveFiles(reader *zip.Reader) ([]themeArchiveFile, []string, error)
 		if strings.HasSuffix(entry.Name, "/") || entry.FileInfo().IsDir() {
 			continue
 		}
-		path, inside := strings.CutPrefix(entry.Name, prefix)
-		kind, name := model.ThemeArchiveOther, ""
-		if inside {
-			kind, name = model.ThemeArchiveEntry(path)
-		} else if outside, _ := model.ThemeArchiveEntry(entry.Name); outside == model.ThemeArchiveIgnored {
-			kind = model.ThemeArchiveIgnored
-		}
-		if kind == model.ThemeArchiveTemplate && !slices.Contains(themeTemplateFiles(), name) {
-			// Other files of that directory are not read in a theme.
-			kind = model.ThemeArchiveOther
-		}
+		path, kind, name := classifyThemeArchiveEntry(entry.Name, prefix)
 		switch {
 		case kind == model.ThemeArchiveIgnored:
 			continue
@@ -181,6 +148,52 @@ func themeArchiveFiles(reader *zip.Reader) ([]themeArchiveFile, []string, error)
 		return nil, nil, ErrThemeArchiveEmpty
 	}
 	return files, others, nil
+}
+
+func themeArchivePrefix(reader *zip.Reader) (string, error) {
+	// Where the theme is: a theme file at the top decides, and otherwise the
+	// directories that hold one.
+	top, nested := false, map[string]bool{}
+	for _, entry := range reader.File {
+		if entry.Name == model.ThemeManifestName {
+			top = true
+		}
+		// The one directory of a theme has a name of its own: not the top
+		// of the archive written as a directory, and not a way out of it.
+		directory, rest, inside := strings.Cut(entry.Name, "/")
+		named := directory != "" && directory != "." && directory != ".."
+		if kind, _ := model.ThemeArchiveEntry(directory); inside && named && rest == model.ThemeManifestName && kind != model.ThemeArchiveIgnored {
+			nested[directory] = true
+		}
+	}
+	prefix := ""
+	switch {
+	case top:
+	case len(nested) == 0:
+		return "", ErrThemeArchiveEmpty
+	case len(nested) > 1:
+		return "", ErrThemeArchiveSeveral
+	default:
+		for directory := range nested {
+			prefix = directory + "/"
+		}
+	}
+	return prefix, nil
+}
+
+func classifyThemeArchiveEntry(entryName, prefix string) (string, model.ThemeArchiveKind, string) {
+	path, inside := strings.CutPrefix(entryName, prefix)
+	kind, name := model.ThemeArchiveOther, ""
+	if inside {
+		kind, name = model.ThemeArchiveEntry(path)
+	} else if outside, _ := model.ThemeArchiveEntry(entryName); outside == model.ThemeArchiveIgnored {
+		kind = model.ThemeArchiveIgnored
+	}
+	if kind == model.ThemeArchiveTemplate && !slices.Contains(themeTemplateFiles(), name) {
+		// Other files of that directory are not read in a theme.
+		kind = model.ThemeArchiveOther
+	}
+	return path, kind, name
 }
 
 // unpack returns the content of a file of the theme, up to the size a file
