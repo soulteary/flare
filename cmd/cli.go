@@ -102,21 +102,7 @@ func parseCLI(baseFlags model.Flags) model.Flags {
 	if cliFlags.ConfigError != "" {
 		baseFlags.ConfigError = cliFlags.ConfigError
 	}
-	if baseFlags.RuntimeInputs != nil {
-		for _, entry := range []struct{ flag, legacy, key string }{
-			{_KEY_DISABLE_LOGIN, _KEY_DISABLE_LOGIN_OLD, "FLARE_DISABLE_LOGIN"},
-			{_KEY_VISIBILITY, "", "FLARE_VISIBILITY"},
-		} {
-			if fs.Changed(entry.flag) || (entry.legacy != "" && fs.Changed(entry.legacy)) {
-				value := cliFlags.Visibility
-				if entry.key == "FLARE_DISABLE_LOGIN" {
-					value = strconv.FormatBool(cliFlags.DisableLoginMode)
-				}
-				baseFlags.RuntimeInputs[entry.key] = value
-				baseFlags.InputSources[entry.key] = "CLI"
-			}
-		}
-	}
+	recordRuntimeLoginFlags(&baseFlags, cliFlags, fs)
 	exit := ExecuteCLI(cliFlags, fs)
 	if exit {
 		os.Exit(0)
@@ -148,19 +134,7 @@ func parseCLI(baseFlags model.Flags) model.Flags {
 	baseFlags.DisableCSP = configutil.ResolveBoolPflag(fs, _KEY_DISABLE_CSP, "", baseFlags.DisableCSP)
 	baseFlags.ThemeSafeMode = configutil.ResolveBoolPflag(fs, _KEY_THEME_SAFE_MODE, "", baseFlags.ThemeSafeMode)
 
-	visibility := baseFlags.Visibility
-	if fs.Changed(_KEY_VISIBILITY) {
-		visibility = cliFlags.Visibility
-	}
-	visibility = normalizeVisibility(visibility)
-	switch visibility {
-	case "DEFAULT", "PRIVATE":
-	default:
-		logger.GetLogger().Warn("Invalid visibility; using PRIVATE with login enabled. Allowed values: DEFAULT, PRIVATE")
-		visibility = "PRIVATE"
-		baseFlags.DisableLoginMode = false
-	}
-	baseFlags.Visibility = visibility
+	applyVisibilityFlag(&baseFlags, cliFlags.Visibility, fs.Changed(_KEY_VISIBILITY))
 
 	baseFlags.EnableOfflineMode = configutil.ResolveBoolPflag(fs, _KEY_ENABLE_OFFLINE, "", baseFlags.EnableOfflineMode)
 	baseFlags.EnableDeprecatedNotice = configutil.ResolveBoolPflag(fs, _KEY_ENABLE_DEPRECATED_NOTICE, "", baseFlags.EnableDeprecatedNotice)
@@ -179,4 +153,39 @@ func parseCLI(baseFlags model.Flags) model.Flags {
 	}
 
 	return baseFlags
+}
+
+func recordRuntimeLoginFlags(baseFlags, cliFlags *model.Flags, fs *flags.FlagSet) {
+	if baseFlags.RuntimeInputs != nil {
+		for _, entry := range []struct{ flag, legacy, key string }{
+			{_KEY_DISABLE_LOGIN, _KEY_DISABLE_LOGIN_OLD, "FLARE_DISABLE_LOGIN"},
+			{_KEY_VISIBILITY, "", "FLARE_VISIBILITY"},
+		} {
+			if fs.Changed(entry.flag) || (entry.legacy != "" && fs.Changed(entry.legacy)) {
+				value := cliFlags.Visibility
+				if entry.key == "FLARE_DISABLE_LOGIN" {
+					value = strconv.FormatBool(cliFlags.DisableLoginMode)
+				}
+				baseFlags.RuntimeInputs[entry.key] = value
+				baseFlags.InputSources[entry.key] = "CLI"
+			}
+		}
+	}
+}
+
+func applyVisibilityFlag(baseFlags *model.Flags, cliVisibility string, explicitlySet bool) {
+	visibility := baseFlags.Visibility
+	if explicitlySet {
+		visibility = cliVisibility
+	}
+	visibility = normalizeVisibility(visibility)
+	switch visibility {
+	case "DEFAULT", "PRIVATE":
+	default:
+		logger.GetLogger().Warn("Invalid visibility; using PRIVATE with login enabled. Allowed values: DEFAULT, PRIVATE")
+		visibility = "PRIVATE"
+		baseFlags.DisableLoginMode = false
+	}
+	baseFlags.Visibility = visibility
+
 }

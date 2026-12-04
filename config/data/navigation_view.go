@@ -100,21 +100,7 @@ func (v NavigationView) Matches(query string, apps bool, selected string, resolv
 		v.snapshot.prepareSearch(apps)
 	}
 	if selected != "" && !apps {
-		v.snapshot.categoryOnce.Do(func() {
-			v.snapshot.categoryIndexes = make(map[string][]int)
-			for _, c := range v.snapshot.value.Categories {
-				v.snapshot.categoryIndexes[c.ID] = nil
-			}
-			for i, value := range v.snapshot.value.Items {
-				id := value.Category
-				if id == "" && len(v.snapshot.value.Categories) > 0 {
-					id = v.snapshot.value.Categories[0].ID
-				}
-				if _, ok := v.snapshot.categoryIndexes[id]; ok {
-					v.snapshot.categoryIndexes[id] = append(v.snapshot.categoryIndexes[id], i)
-				}
-			}
-		})
+		v.snapshot.prepareCategoryIndexes()
 		if indexes, ok := v.snapshot.categoryIndexes[selected]; ok {
 			matches := make([]int, 0, len(indexes))
 			for _, index := range indexes {
@@ -132,6 +118,24 @@ func (v NavigationView) Matches(query string, apps bool, selected string, resolv
 		}
 	}
 	return matches
+}
+
+func (s *parsedBookmarks) prepareCategoryIndexes() {
+	s.categoryOnce.Do(func() {
+		s.categoryIndexes = make(map[string][]int)
+		for _, c := range s.value.Categories {
+			s.categoryIndexes[c.ID] = nil
+		}
+		for i, value := range s.value.Items {
+			id := value.Category
+			if id == "" && len(s.value.Categories) > 0 {
+				id = s.value.Categories[0].ID
+			}
+			if _, ok := s.categoryIndexes[id]; ok {
+				s.categoryIndexes[id] = append(s.categoryIndexes[id], i)
+			}
+		}
+	})
 }
 
 func navigationEntryMatches(snapshot *parsedBookmarks, entry searchEntry, query string, apps bool, resolve func(string) string) bool {
