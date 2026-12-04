@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0",
   "tests": {
-    "total": 632,
-    "passed": 630,
+    "total": 995,
+    "passed": 993,
     "failed": 0,
     "skipped": 2
   },
   "coverage": {
-    "covered_statements": 6857,
-    "total_statements": 7822,
-    "percentage": 87.66,
+    "covered_statements": 10419,
+    "total_statements": 11776,
+    "percentage": 88.48,
     "threshold": 0
   },
   "packages": [
@@ -37,37 +37,37 @@
     {
       "name": "cmd",
       "status": "pass",
-      "tests": 80,
+      "tests": 82,
       "failed": 0,
-      "coverage": 92.94
+      "coverage": 93.08
     },
     {
       "name": "config/data",
       "status": "pass",
-      "tests": 133,
+      "tests": 154,
       "failed": 0,
-      "coverage": 93.43
+      "coverage": 93.81
     },
     {
       "name": "config/define",
       "status": "pass",
-      "tests": 1,
+      "tests": 121,
       "failed": 0,
-      "coverage": 62.79
+      "coverage": 94.54
     },
     {
       "name": "config/model",
       "status": "pass",
-      "tests": 5,
+      "tests": 70,
       "failed": 0,
-      "coverage": 84.62
+      "coverage": 97.78
     },
     {
       "name": "internal/auth",
       "status": "pass",
       "tests": 75,
       "failed": 0,
-      "coverage": 91.07
+      "coverage": 90.15
     },
     {
       "name": "internal/bookmarks",
@@ -137,7 +137,7 @@
       "status": "pass",
       "tests": 21,
       "failed": 0,
-      "coverage": 76.38
+      "coverage": 73.86
     },
     {
       "name": "internal/pages/guide",
@@ -149,9 +149,9 @@
     {
       "name": "internal/pages/home",
       "status": "pass",
-      "tests": 39,
+      "tests": 43,
       "failed": 0,
-      "coverage": 85.38
+      "coverage": 75.77
     },
     {
       "name": "internal/pool",
@@ -170,23 +170,23 @@
     {
       "name": "internal/resources/assets",
       "status": "pass",
-      "tests": 12,
+      "tests": 14,
       "failed": 0,
-      "coverage": 92.42
+      "coverage": 86.18
     },
     {
       "name": "internal/resources/mdi",
       "status": "pass",
-      "tests": 14,
+      "tests": 15,
       "failed": 0,
-      "coverage": 91.09
+      "coverage": 91.3
     },
     {
       "name": "internal/resources/templates",
       "status": "pass",
-      "tests": 3,
+      "tests": 10,
       "failed": 0,
-      "coverage": 58.06
+      "coverage": 88.1
     },
     {
       "name": "internal/search",
@@ -212,51 +212,72 @@
     {
       "name": "internal/server",
       "status": "pass",
-      "tests": 74,
+      "tests": 157,
       "failed": 0,
-      "coverage": 82.81
+      "coverage": 87.59
     },
     {
       "name": "internal/settings",
       "status": "pass",
-      "tests": 2,
+      "tests": 3,
       "failed": 0,
-      "coverage": 80
+      "coverage": 88.89
     },
     {
       "name": "internal/settings/appearance",
       "status": "pass",
-      "tests": 3,
+      "tests": 8,
       "failed": 0,
-      "coverage": 56.9
+      "coverage": 77.08
     },
     {
       "name": "internal/settings/others",
       "status": "pass",
       "tests": 1,
       "failed": 0,
-      "coverage": 91.18
+      "coverage": 85.37
     },
     {
       "name": "internal/settings/search",
       "status": "pass",
       "tests": 5,
       "failed": 0,
-      "coverage": 85.77
+      "coverage": 85.94
     },
     {
       "name": "internal/settings/theme",
       "status": "pass",
-      "tests": 3,
+      "tests": 28,
       "failed": 0,
-      "coverage": 83.72
+      "coverage": 71.88
     },
     {
       "name": "internal/settings/weather",
       "status": "pass",
-      "tests": 20,
+      "tests": 21,
       "failed": 0,
-      "coverage": 89.73
+      "coverage": 90.43
+    },
+    {
+      "name": "internal/themefetch",
+      "status": "pass",
+      "tests": 5,
+      "failed": 0,
+      "coverage": 95
+    },
+    {
+      "name": "internal/themerepo",
+      "status": "pass",
+      "tests": 5,
+      "failed": 0,
+      "coverage": 92.42
+    },
+    {
+      "name": "internal/themetemplate",
+      "status": "pass",
+      "tests": 15,
+      "failed": 0,
+      "coverage": 98.07
     },
     {
       "name": "internal/yamlutil",
@@ -271,6 +292,13 @@
       "tests": 14,
       "failed": 0,
       "coverage": 77.14
+    },
+    {
+      "name": "tools/themecheck",
+      "status": "pass",
+      "tests": 1,
+      "failed": 0,
+      "coverage": 82.14
     }
   ],
   "failures": null
