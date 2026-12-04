@@ -7,9 +7,9 @@
     "skipped": 2
   },
   "coverage": {
-    "covered_statements": 10425,
-    "total_statements": 11782,
-    "percentage": 88.48,
+    "covered_statements": 10432,
+    "total_statements": 11788,
+    "percentage": 88.5,
     "threshold": 0
   },
   "packages": [
@@ -53,7 +53,7 @@
       "status": "pass",
       "tests": 121,
       "failed": 0,
-      "coverage": 94.54
+      "coverage": 94.64
     },
     {
       "name": "config/model",

@@ -8,7 +8,7 @@
 | Passed | 993 |
 | Failed | 0 |
 | Skipped | 2 |
-| Coverage | 88.48% |
+| Coverage | 88.50% |
 | Threshold | 0.00% |
 
 ### Packages
@@ -20,7 +20,7 @@
 | build/builder | pass | 12 | 0 | 88.45% |
 | cmd | pass | 82 | 0 | 93.09% |
 | config/data | pass | 154 | 0 | 93.82% |
-| config/define | pass | 121 | 0 | 94.54% |
+| config/define | pass | 121 | 0 | 94.64% |
 | config/model | pass | 70 | 0 | 97.78% |
 | internal/auth | pass | 75 | 0 | 90.15% |
 | internal/bookmarks | pass | 6 | 0 | 90.25% |
