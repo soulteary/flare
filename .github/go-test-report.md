@@ -4,11 +4,11 @@
 
 | Metric | Value |
 | --- | --- |
-| Total | 995 |
-| Passed | 993 |
+| Total | 1000 |
+| Passed | 998 |
 | Failed | 0 |
 | Skipped | 2 |
-| Coverage | 88.50% |
+| Coverage | 90.22% |
 | Threshold | 0.00% |
 
 ### Packages
@@ -31,10 +31,10 @@
 | internal/logger | pass | 7 | 0 | 92.23% |
 | internal/misc/deprecated | no\_tests | 0 | 0 | 0.00% |
 | internal/misc/health | pass | 1 | 0 | 100.00% |
-| internal/misc/redir | no\_tests | 0 | 0 | 0.00% |
-| internal/pages/editor | pass | 21 | 0 | 73.86% |
+| internal/misc/redir | pass | 1 | 0 | 92.11% |
+| internal/pages/editor | pass | 22 | 0 | 78.93% |
 | internal/pages/guide | pass | 4 | 0 | 100.00% |
-| internal/pages/home | pass | 43 | 0 | 75.77% |
+| internal/pages/home | pass | 45 | 0 | 84.52% |
 | internal/pool | no\_tests | 0 | 0 | 0.00% |
 | internal/requestsource | pass | 11 | 0 | 95.16% |
 | internal/resources/assets | pass | 14 | 0 | 86.18% |
@@ -48,7 +48,7 @@
 | internal/settings/appearance | pass | 8 | 0 | 77.08% |
 | internal/settings/others | pass | 1 | 0 | 85.37% |
 | internal/settings/search | pass | 5 | 0 | 85.94% |
-| internal/settings/theme | pass | 28 | 0 | 71.88% |
+| internal/settings/theme | pass | 29 | 0 | 82.35% |
 | internal/settings/weather | pass | 21 | 0 | 90.43% |
 | internal/themefetch | pass | 5 | 0 | 95.00% |
 | internal/themerepo | pass | 5 | 0 | 92.42% |

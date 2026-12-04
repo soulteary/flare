@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0",
   "tests": {
-    "total": 995,
-    "passed": 993,
+    "total": 1000,
+    "passed": 998,
     "failed": 0,
     "skipped": 2
   },
   "coverage": {
-    "covered_statements": 10432,
+    "covered_statements": 10635,
     "total_statements": 11788,
-    "percentage": 88.5,
+    "percentage": 90.22,
     "threshold": 0
   },
   "packages": [
@@ -127,17 +127,17 @@
     },
     {
       "name": "internal/misc/redir",
-      "status": "no_tests",
-      "tests": 0,
+      "status": "pass",
+      "tests": 1,
       "failed": 0,
-      "coverage": 0
+      "coverage": 92.11
     },
     {
       "name": "internal/pages/editor",
       "status": "pass",
-      "tests": 21,
+      "tests": 22,
       "failed": 0,
-      "coverage": 73.86
+      "coverage": 78.93
     },
     {
       "name": "internal/pages/guide",
@@ -149,9 +149,9 @@
     {
       "name": "internal/pages/home",
       "status": "pass",
-      "tests": 43,
+      "tests": 45,
       "failed": 0,
-      "coverage": 75.77
+      "coverage": 84.52
     },
     {
       "name": "internal/pool",
@@ -247,9 +247,9 @@
     {
       "name": "internal/settings/theme",
       "status": "pass",
-      "tests": 28,
+      "tests": 29,
       "failed": 0,
-      "coverage": 71.88
+      "coverage": 82.35
     },
     {
       "name": "internal/settings/weather",
