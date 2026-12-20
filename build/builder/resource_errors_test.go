@@ -6,7 +6,6 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/soulteary/flare/config/model"
 	"github.com/stretchr/testify/require"
 )
 
@@ -67,13 +66,14 @@ func TestFaviconRejectsCorruptInput(t *testing.T) {
 		{"invalid png", func(b []byte) []byte { start := binary.LittleEndian.Uint32(b[18:22]); b[start] = 0; return b }},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			_, err := colorFavicon(tc.mutate(append([]byte(nil), raw...)), "#123456")
+			_, err := colorFavicon(tc.mutate(append([]byte(nil), raw...)))
 			require.Error(t, err)
 		})
 	}
-	_, err = colorFavicon(raw, "invalid")
-	require.Error(t, err)
-	_, err = darkestPaletteColor(model.Palette{Background: "invalid"})
+	truncatedPNG := append([]byte(nil), raw...)
+	start := binary.LittleEndian.Uint32(truncatedPNG[18:22])
+	truncatedPNG = truncatedPNG[:start+4]
+	_, err = colorFavicon(truncatedPNG)
 	require.Error(t, err)
 }
 
