@@ -10,14 +10,13 @@ import (
 	"testing"
 
 	"github.com/soulteary/flare/config/define"
-	"github.com/soulteary/flare/config/model"
 	"github.com/stretchr/testify/require"
 )
 
 func TestBuildThemeFavicons(t *testing.T) {
 	raw, err := os.ReadFile("../../embed/assets/favicon.ico")
 	require.NoError(t, err)
-	icon, err := colorFavicon(raw, "#123456")
+	icon, err := colorFavicon(raw)
 	require.NoError(t, err)
 	require.EqualValues(t, 3, binary.LittleEndian.Uint16(icon[4:6]))
 	for i, size := range []int{16, 32, 48} {
@@ -41,7 +40,11 @@ func TestBuildThemeFavicons(t *testing.T) {
 				_, _, _, originalAlpha := source.At(x, y).RGBA()
 				_, _, _, actualAlpha := img.At(x, y).RGBA()
 				require.Equal(t, originalAlpha, actualAlpha, "artwork transparency must be preserved")
-				if color.NRGBAModel.Convert(img.At(x, y)) == (color.NRGBA{R: 0x12, G: 0x34, B: 0x56, A: 255}) {
+				require.Equal(t,
+					color.NRGBAModel.Convert(source.At(x, y)),
+					color.NRGBAModel.Convert(img.At(x, y)),
+					"original artwork colors must be preserved")
+				if originalAlpha > 0 {
 					found = true
 				}
 			}
@@ -60,22 +63,6 @@ func TestBuildThemeFavicons(t *testing.T) {
 	files, err := filepath.Glob(filepath.Join(dir, "favicons", "*.ico"))
 	require.NoError(t, err)
 	require.Len(t, files, len(define.ThemePalettes))
-}
-
-func TestDarkestPaletteColor(t *testing.T) {
-	for _, test := range []struct {
-		palette model.Palette
-		want    string
-	}{
-		{model.Palette{Background: "#ffffff", Primary: "#222222", Accent: "#dddddd"}, "#222222"},
-		{model.Palette{Background: "#1a1a1a", Primary: "#FFFDEA", Accent: "#5c5c5c"}, "#1a1a1a"},
-		{model.Palette{Background: "#eeeeee", Primary: "#ffffff", Accent: "#101010"}, "#101010"},
-		{model.Palette{Background: "#ff0000", Primary: "#00ff00", Accent: "#0000ff"}, "#0000ff"},
-	} {
-		got, err := darkestPaletteColor(test.palette)
-		require.NoError(t, err)
-		require.Equal(t, test.want, got)
-	}
 }
 
 func TestFaviconOutputCannotEscapeDirectory(t *testing.T) {
