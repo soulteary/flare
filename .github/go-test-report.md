@@ -8,7 +8,7 @@
 | Passed | 998 |
 | Failed | 0 |
 | Skipped | 2 |
-| Coverage | 90.22% |
+| Coverage | 90.25% |
 | Threshold | 0.00% |
 
 ### Packages
@@ -34,7 +34,7 @@
 | internal/misc/redir | pass | 1 | 0 | 92.11% |
 | internal/pages/editor | pass | 22 | 0 | 78.93% |
 | internal/pages/guide | pass | 4 | 0 | 100.00% |
-| internal/pages/home | pass | 45 | 0 | 84.52% |
+| internal/pages/home | pass | 45 | 0 | 84.90% |
 | internal/pool | no\_tests | 0 | 0 | 0.00% |
 | internal/requestsource | pass | 11 | 0 | 95.16% |
 | internal/resources/assets | pass | 14 | 0 | 86.18% |
