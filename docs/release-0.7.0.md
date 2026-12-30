@@ -1,6 +1,10 @@
 # Flare 0.7.0
 
-Release date: 2026-11-15 (Asia/Shanghai). This release contains the changes since [0.6.15](https://github.com/soulteary/flare/releases/tag/0.6.15). It adds themes that an instance brings itself: custom colors, theme files in a `themes` directory, and themes with a stylesheet, images and fonts. An instance that keeps a bundled theme looks as it did. Read [Behaviour changes](#behaviour-changes) before updating; when updating from 0.6.14 or earlier, read the [0.6.15 notes](release-0.6.15.md) as well, because the changes of that release apply too.
+Source builds require Go 1.27.5. This release also updates cli-kit, i18n-kit, memfs-kit, version-kit, Fiber and the CI tools.
+
+源码构建需要 Go 1.27.5，本次同步更新了 cli-kit、i18n-kit、memfs-kit、version-kit、Fiber 和 CI 工具。
+
+Release date: 2026-12-30 (Asia/Shanghai). This release contains the changes since [0.6.15](https://github.com/soulteary/flare/releases/tag/0.6.15). It adds themes that an instance brings itself: custom colors, theme files in a `themes` directory, and themes with a stylesheet, images and fonts. An instance that keeps a bundled theme looks as it did. Read [Behaviour changes](#behaviour-changes) before updating; when updating from 0.6.14 or earlier, read the [0.6.15 notes](release-0.6.15.md) as well, because the changes of that release apply too.
 
 Where the guides say "current source" or "current main", they describe this release unless a later version is named.
 

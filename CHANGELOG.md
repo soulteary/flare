@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.7.0] - 2026-11-15
+## [0.7.0] - 2026-12-30
 
 ### Added
 
@@ -15,6 +15,7 @@
 
 ### Changed
 
+- Update Go to 1.27.5, refresh cli-kit, i18n-kit, memfs-kit and version-kit, and update Fiber and release tooling.
 - Reference bundled icons from one colorless file per icon and fill them with the primary color of the page. `/assets/mdi/<theme>-<name>.svg` is no longer served.
 - Read colors, corner radius and font through the style tokens in the stylesheets of the themed pages. With a bundled theme the navigation pages are drawn as in 0.6.15.
 - Define the bundled themes as theme files in the format an instance uses; their names, order and colors are unchanged.

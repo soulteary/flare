@@ -1,7 +1,7 @@
 # Go report workflow
 
 The PR job runs local wrappers with `commit: false` and the same released CLIs
-(`go-test-report-action v1.1.2`, `goreportcard-action v1.1.3`). The wrappers and
+(`go-test-report-action v1.1.4`, `goreportcard-action v1.1.8`). The wrappers and
 execution scripts derive from the previously pinned upstream SHAs; provenance
 and licensing are recorded in [actions/NOTICE.md](actions/NOTICE.md). The project
 sets Go once and owns the module/build caches. Report wrappers neither change

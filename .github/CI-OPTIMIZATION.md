@@ -19,7 +19,7 @@ all-package coverage and the 85% PR/main gate. Profile snapshots are subject to
 GitHub's normal cache quota/eviction; compare restore/save time and cache size
 with compile time after deployment, including both cold and warm runs.
 
-Report wrappers use the previously pinned GTR v1.1.2 and GoReportCard v1.1.3
+Report wrappers use the pinned GTR v1.1.4 and GoReportCard v1.1.8
 release CLIs, with mandatory checksum verification. They use the project's Go
 toolchain, and GTR path validation reuses that installed CLI. Upstream execution
 scripts, licensing and local changes are recorded in `actions/NOTICE.md`.

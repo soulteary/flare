@@ -12,6 +12,7 @@ import (
 
 	"github.com/gofiber/fiber/v3"
 	"github.com/stretchr/testify/require"
+	"golang.org/x/net/http/httpguts"
 
 	"github.com/soulteary/flare/config/data"
 	"github.com/soulteary/flare/config/define"
@@ -74,7 +75,7 @@ func TestVisitorsChooseAmongTheThemesTheAdministratorAllowsHTTP(t *testing.T) {
 		// say that the cookie decides what the address shows.
 		page, header := getWithChoice(t, handler, path, "")
 		require.Equal(t, choiceBlackboard, bodyStyle(t, page), path)
-		require.Contains(t, header.Values("Vary"), "Cookie", path)
+		require.True(t, httpguts.HeaderValuesContainsToken(header.Values("Vary"), "Cookie"), path)
 		require.Empty(t, header.Get("Cache-Control"), path)
 
 		// A visitor who chose a theme gets every page with it: its tokens
@@ -83,7 +84,7 @@ func TestVisitorsChooseAmongTheThemesTheAdministratorAllowsHTTP(t *testing.T) {
 		require.Equal(t, previewForestStyle, bodyStyle(t, page), path)
 		require.Nil(t, readPreviewNotice(t, page), path)
 		require.Equal(t, "private", header.Get("Cache-Control"), path)
-		require.Contains(t, header.Values("Vary"), "Cookie", path)
+		require.True(t, httpguts.HeaderValuesContainsToken(header.Values("Vary"), "Cookie"), path)
 		if path != "/help" {
 			require.Equal(t, []string{"desktop-columns-6", "hide-app-descriptions", "app-content-uppercase"}, bodyClasses(t, page), path)
 		}
@@ -196,7 +197,7 @@ func TestNoThemeIsChosenUnlessTheAdministratorAllowsItHTTP(t *testing.T) {
 				for _, theme := range []string{"", "forest", "tron", "blackboard", "gone"} {
 					page, header := getWithChoice(t, handler, path, theme)
 					require.Equal(t, choiceBlackboard, bodyStyle(t, page), "%s with %s", path, theme)
-					require.NotContains(t, header.Values("Vary"), "Cookie", "%s with %s", path, theme)
+					require.False(t, httpguts.HeaderValuesContainsToken(header.Values("Vary"), "Cookie"), "%s with %s", path, theme)
 					require.Empty(t, header.Get("Cache-Control"), "%s with %s", path, theme)
 				}
 			}
@@ -326,7 +327,7 @@ func TestPreviewAndSafeModeComeBeforeTheChoiceOfAVisitor(t *testing.T) {
 			// An instance that lets nothing keep its pages says so for the
 			// page of a choice as for every other.
 			require.Equal(t, "private, no-store", res.Header.Get("Cache-Control"))
-			require.Contains(t, res.Header.Values("Vary"), "Cookie")
+			require.True(t, httpguts.HeaderValuesContainsToken(res.Header.Values("Vary"), "Cookie"))
 			// A preview shows the theme it names, and says so.
 			_, page = request(http.MethodGet, "/?theme-preview=tron", nil, true)
 			require.Equal(t, choiceTron, bodyStyle(t, page))

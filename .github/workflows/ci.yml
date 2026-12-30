@@ -82,9 +82,9 @@ jobs:
           profile: lint
 
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
-          version: v2.15.0
+          version: v2.16.0
 
   test:
     name: Test & Coverage
@@ -118,7 +118,7 @@ jobs:
           test ! -L .github
           rm -f -- .github/go-test-report.md .github/go-test-report.json .github/coverage.svg .github/goreportcard.svg .github/goreportcard-report.md
           rm -rf -- .github/test-results
-      - name: Test, race and coverage (GTR v1.1.3)
+      - name: Test, race and coverage (GTR v1.1.4)
         id: go_test_report
         uses: ./.github/actions/go-test-report
         with:
@@ -128,17 +128,17 @@ jobs:
           coverage_threshold: ${{ env.COVERAGE_THRESHOLD }}
           cover_pkg: "./..."
           test_args: "-count=1"
-          version: "v1.1.3"
+          version: "v1.1.4"
           cover_mode: "atomic"
           commit: "false"
         if: github.event_name == 'pull_request'
-      - name: Go quality report (v1.1.7)
+      - name: Go quality report (v1.1.8)
         if: "!cancelled() && (github.event_name == 'pull_request') && steps.report_cleanup.outcome == 'success'"
         id: go_report_card
         uses: ./.github/actions/go-report-card
         with:
           directory: "."
-          version: "v1.1.7"
+          version: "v1.1.8"
           threshold: "0"
           report: "true"
           commit: "false"
@@ -200,7 +200,7 @@ jobs:
           persist-credentials: false
       - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
-          version: v2.20.3
+          version: v2.20.7
           args: check
 
   csrf-benchmark-evidence:
