@@ -53,3 +53,4 @@ config.yml.pre-search-*.bak
 
 # Python acceptance runner caches
 __pycache__/
+/dist/
